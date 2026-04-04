@@ -20,8 +20,10 @@ namespace sandbox_code
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddTransient<hangFireTests_ct>();
-
+            builder.Services.AddScoped<oneforallsrttests>();
+            builder.Services.AddTransient<ChatGPTService>();
             builder.Services.AddSignalR();
+            builder.Services.AddHttpClient();
 
             builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseSqlServer(builder.Configuration.GetConnectionString("test")));
